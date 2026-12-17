@@ -48,11 +48,11 @@ export default function Footer() {
   const isDark = theme === "dark";
 
   return (
-    <footer className={`pt-12 pb-8 relative overflow-hidden border-t ${isDark ? "bg-white/[0.01] border-white/5" : "bg-white/50 border-cyan-100"}`}>
+    <footer className="pt-12 pb-8 relative overflow-hidden bg-[var(--th-bg-alt)] border-t-2 border-[var(--th-border)]">
       <div className="max-w-[1100px] mx-auto px-5 md:px-8 flex flex-col items-center gap-6 relative z-10">
         {/* Logo */}
-        <span className={`text-[1.5rem] font-black tracking-tight bg-gradient-to-br ${isDark ? "from-white via-cyan-400 to-cyan-500" : "from-slate-900 via-cyan-600 to-cyan-600"} text-transparent bg-clip-text`}>
-          Amine Rachidi
+        <span className="font-display text-[1.5rem] font-bold tracking-[-0.03em] text-[var(--th-text-heading)]">
+          Amine Rachidi<span className="text-[var(--th-accent)]">.</span>
         </span>
 
         {/* Social icons */}
@@ -65,10 +65,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label={s.name}
               title={s.name}
-              className={`flex items-center justify-center w-[42px] h-[42px] rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:scale-110 ${isDark
-                ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-400 hover:bg-cyan-500/20 hover:border-cyan-500/40 hover:text-white"
-                : "bg-cyan-50 border-cyan-200/50 text-cyan-600 hover:bg-cyan-100 hover:border-cyan-300 hover:text-cyan-900"
-                }`}
+              className="flex items-center justify-center w-[42px] h-[42px] rounded-[4px] border-2 border-[var(--th-border)] bg-[var(--th-surface)] text-[var(--th-text-primary)] shadow-[3px_3px_0_var(--th-shadow-ink)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_var(--th-shadow-ink)] hover:bg-[var(--th-accent)] hover:text-[var(--th-accent-ink)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_var(--th-shadow-ink)] transition-all duration-150"
             >
               {s.icon}
             </a>
@@ -76,12 +73,12 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <div className={`w-full max-w-[500px] h-px bg-gradient-to-r from-transparent ${isDark ? "via-cyan-500/20" : "via-cyan-300/40"} to-transparent`} />
+        <div className="w-full max-w-[500px] h-[2px] bg-[var(--th-border-subtle)]" />
 
         {/* Copyright */}
-        <p className={`text-[0.85rem] m-0 text-center leading-relaxed ${isDark ? "text-slate-500" : "text-slate-500"}`}>
+        <p className="font-mono-tech text-[0.8rem] m-0 text-center leading-relaxed text-[var(--th-text-muted)]">
           © {new Date().getFullYear()}{" "}
-          <span className={`font-semibold tracking-wide ${isDark ? "text-white" : "text-slate-800"}`}>Amine Rachidi</span>
+          <span className="font-semibold tracking-wide text-[var(--th-text-heading)]">Amine Rachidi</span>
           {" · "}{t("footer.tagline")}
         </p>
       </div>

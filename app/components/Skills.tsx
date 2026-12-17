@@ -17,10 +17,12 @@ const DEVICON_BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons"
 const techLogos: Record<string, string> = {
   "React": `${DEVICON_BASE}/react/react-original.svg`,
   "Next.js": `${DEVICON_BASE}/nextjs/nextjs-original.svg`,
-  "Spring Boot": `${DEVICON_BASE}/spring/spring-original.svg`,
   "FastAPI": `${DEVICON_BASE}/fastapi/fastapi-original.svg`,
+  "JEE": `${DEVICON_BASE}/java/java-original.svg`,
+  "Spring Boot": "https://cdn.worldvectorlogo.com/logos/spring-boot-1.svg",
   "Tailwind CSS": `${DEVICON_BASE}/tailwindcss/tailwindcss-original.svg`,
   "Git / GitHub": `${DEVICON_BASE}/github/github-original.svg`,
+
 };
 
 const langLogos: Record<string, string> = {
@@ -29,9 +31,9 @@ const langLogos: Record<string, string> = {
   "JavaScript": `${DEVICON_BASE}/javascript/javascript-original.svg`,
   "PHP": `${DEVICON_BASE}/php/php-original.svg`,
   "Java": `${DEVICON_BASE}/java/java-original.svg`,
-  "C": `${DEVICON_BASE}/c/c-original.svg`,
+  "C++": `${DEVICON_BASE}/cplusplus/cplusplus-original.svg`,
   "Python": `${DEVICON_BASE}/python/python-original.svg`,
-  "SQL": `${DEVICON_BASE}/azuresqldatabase/azuresqldatabase-original.svg`,
+  "SQL": `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><ellipse cx="32" cy="12" rx="26" ry="10" fill="#b0b0b0"/><path d="M6 12v40c0 5.52 11.64 10 26 10s26-4.48 26-10V12c0 5.52-11.64 10-26 10S6 17.52 6 12z" fill="#9e9e9e"/><ellipse cx="32" cy="52" rx="26" ry="10" fill="#8a8a8a"/><path d="M6 25c0 5.52 11.64 10 26 10s26-4.48 26-10" fill="none" stroke="#c0c0c0" stroke-width="1.2"/><path d="M6 38c0 5.52 11.64 10 26 10s26-4.48 26-10" fill="none" stroke="#c0c0c0" stroke-width="1.2"/></svg>')}`,
 };
 
 /** Flag image URL + descriptive level key for spoken languages */
@@ -93,15 +95,15 @@ function getTierVisuals(tier: LevelTier, isDark: boolean): TierVisuals {
   switch (tier) {
     case "expert":
       return {
-        accentColor: "#06b6d4",
-        fillBackground: "linear-gradient(to right, #06b6d4, #14b8a6)",
+        accentColor: "#E85D3F",
+        fillBackground: "linear-gradient(to right, #E85D3F, #E85D3F)",
         emptyBackgroundLight: "#e2e8f0",
         emptyBackgroundDark: "rgba(255, 255, 255, 0.08)",
       };
     case "advanced":
       return {
-        accentColor: "#06b6d4",
-        fillBackground: "#06b6d4",
+        accentColor: "#E85D3F",
+        fillBackground: "#E85D3F",
         emptyBackgroundLight: "#e2e8f0",
         emptyBackgroundDark: "rgba(255, 255, 255, 0.08)",
       };
@@ -299,15 +301,15 @@ export default function Skills() {
       title: t("skills.categories.langTitle"),
       icon: <Code2 className="w-5 h-5" />,
       description: t("skills.categories.langDesc"),
-      accentFrom: "#06b6d4",
-      accentTo: "#22d3ee",
+      accentFrom: "#E85D3F",
+      accentTo: "#FF7A59",
       skills: [
         { name: "HTML", level: 100, logo: langLogos["HTML"], url: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
         { name: "CSS", level: 95, logo: langLogos["CSS"], url: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
         { name: "JavaScript", level: 85, logo: langLogos["JavaScript"], url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
         { name: "PHP", level: 50, logo: langLogos["PHP"], url: "https://www.php.net/" },
-        { name: "Java", level: 75, logo: langLogos["Java"], url: "https://dev.java/" },
-        { name: "C", level: 75, logo: langLogos["C"], url: "https://en.cppreference.com/w/c" },
+        { name: "Java", level: 88, logo: langLogos["Java"], url: "https://dev.java/" },
+        { name: "C++", level: 75, logo: langLogos["C++"], url: "https://en.cppreference.com/w/cpp" },
         { name: "Python", level: 70, logo: langLogos["Python"], url: "https://www.python.org/" },
         { name: "SQL", level: 72, logo: langLogos["SQL"], url: "https://developer.mozilla.org/en-US/docs/Glossary/SQL" },
       ],
@@ -316,22 +318,24 @@ export default function Skills() {
       title: t("skills.categories.techTitle"),
       icon: <Monitor className="w-5 h-5" />,
       description: t("skills.categories.techDesc"),
-      accentFrom: "#06b6d4",
-      accentTo: "#22d3ee",
+      accentFrom: "#E85D3F",
+      accentTo: "#FF7A59",
       skills: [
         { name: "React", level: 85, logo: techLogos["React"], url: "https://react.dev/" },
         { name: "Next.js", level: 70, logo: techLogos["Next.js"], darkInvert: true, url: "https://nextjs.org/" },
-        { name: "Spring Boot", level: 65, logo: techLogos["Spring Boot"], url: "https://spring.io/projects/spring-boot" },
         { name: "FastAPI", level: 50, logo: techLogos["FastAPI"], url: "https://fastapi.tiangolo.com/" },
+        { name: "JEE", level: 50, logo: techLogos["JEE"], url: "https://jakarta.ee/" },
+        { name: "Spring Boot", level: 80, logo: techLogos["Spring Boot"], url: "https://spring.io/projects/spring-boot" },
         { name: "Tailwind CSS", level: 65, logo: techLogos["Tailwind CSS"], url: "https://tailwindcss.com/" },
-        { name: "Git / GitHub", level: 78, logo: techLogos["Git / GitHub"], darkInvert: true, url: "https://github.com/" },
+        { name: "Git / GitHub", level: 85, logo: techLogos["Git / GitHub"], darkInvert: true, url: "https://github.com/" },
+
       ],
     },
     {
       title: t("skills.categories.languagesSpokenTitle"),
       icon: <Globe className="w-5 h-5" />,
       description: t("skills.categories.languagesSpokenDesc"),
-      accentFrom: "#14b8a6",
+      accentFrom: "#E85D3F",
       accentTo: "#c084fc",
       isSpoken: true,
       skills: [
@@ -343,16 +347,19 @@ export default function Skills() {
   ];
 
   return (
-    <section id="skills" className="py-20 md:py-32 relative overflow-hidden section-divider">
-      {/* Background orbs */}
-      <div className="orb w-[500px] h-[500px] bg-cyan-500/10 absolute -top-[5%] -left-[10%] animate-[pulse-glow_7s_ease-in-out_infinite]" />
-      <div className="orb w-[400px] h-[400px] bg-cyan-500/10 absolute -bottom-[10%] -right-[5%] animate-[pulse-glow_9s_ease-in-out_infinite_2s]" />
-      <div className="orb w-[350px] h-[350px] bg-teal-500/8 absolute top-[40%] right-[5%] animate-[pulse-glow_11s_ease-in-out_infinite_4s]" />
-
+    <section id="skills" className="py-20 md:py-28 relative overflow-hidden bg-[var(--th-bg-alt)] border-b-2 border-[var(--th-border)]">
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 relative z-10">
-        <div className="text-center mb-10 md:mb-14 animate-fade-up">
-          <h2 className="section-title mb-4">{t("skills.title")}</h2>
-          <p className={`max-w-2xl mx-auto text-base md:text-lg ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+        <div className="mb-10 md:mb-14">
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="w-5 h-2.5 bg-[var(--th-accent)] border-2 border-[var(--th-border)] inline-block shrink-0" />
+            <span className="font-mono-tech text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-[var(--th-text-secondary)]">
+              03 / {t("skills.title")}
+            </span>
+          </div>
+          <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.08] tracking-[-0.03em] mb-3 text-[var(--th-text-heading)]">
+            <span className="underline decoration-[var(--th-accent)] decoration-4 underline-offset-8">{t("skills.title")}</span>
+          </h2>
+          <p className="max-w-2xl text-base md:text-lg text-[var(--th-text-secondary)]">
             {t("skills.subtitle")}
           </p>
         </div>

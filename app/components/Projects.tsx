@@ -63,9 +63,9 @@ function VideoModal({
         {/* Header */}
         <div className="video-modal-header">
           <div className="flex items-center gap-3">
-            <div className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+            <div className="w-2 h-2 rounded-full bg-[var(--th-accent)]/15 animate-pulse" />
             <h3 className={`font-bold text-lg m-0 ${isDark ? "text-white" : "text-slate-900"}`}>{projectTitle}</h3>
-            <span className={`text-[0.7rem] font-semibold uppercase tracking-widest ${isDark ? "text-cyan-300" : "text-cyan-600"}`}>
+            <span className={`text-[0.7rem] font-semibold uppercase tracking-widest ${isDark ? "text-[var(--th-accent)]" : "text-[var(--th-accent)]"}`}>
               {demoLabel}
             </span>
           </div>
@@ -162,6 +162,48 @@ export default function Projects() {
   }, []);
 
   const projects = [
+    {
+      title: "FootBook Taroudant",
+      logo: "/footbook-taroudant.png",
+      emoji: "⚽",
+      description: isFrench
+        ? "Plateforme web de réservation de terrains de football à Taroudant avec gestion des créneaux, réservations en ligne et architecture conteneurisée."
+        : "Online football field booking platform for Taroudant featuring time-slot management, reservation workflows, and containerized deployment.",
+      features: isFrench
+        ? ["Réservation de créneaux", "Gestion des terrains", "API REST Jakarta EE", "Déploiement Docker"]
+        : ["Time-slot booking", "Pitch management", "Jakarta EE REST API", "Docker deployment"],
+      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Jakarta EE", "WildFly", "Docker"],
+      repo: "FootBook-Taroudant",
+      videoUrl: "",
+    },
+    {
+      title: "Code Generator",
+      logo: "/code-generator.png",
+      emoji: "🤖",
+      description: isFrench
+        ? "Plateforme full-stack d'assistance au développement propulsée par l'IA : génération de code, explication multi-niveaux, tests unitaires automatisés et correction de bugs."
+        : "Full-stack AI-powered coding platform featuring automated code generation, smart caching, multi-level explanations, unit test writing, and real-time bug fixing.",
+      features: isFrench
+        ? ["Génération de code IA", "Explication multi-niveaux", "Tests unitaires auto", "Correction de bugs"]
+        : ["AI code generation", "Multi-level explanations", "Automated unit tests", "Real-time bug fixing"],
+      technologies: ["React", "FastAPI", "MySQL", "LLM Strategy", "Python"],
+      repo: "Code-Generator",
+      videoUrl: "",
+    },
+    {
+      title: "CampusMarket — ENSIAD",
+      logo: "/campus-market.png",
+      emoji: "🛒",
+      description: isFrench
+        ? "Plateforme web d'achat et de vente de produits de seconde main entre étudiants de l'ENSIAD, avec tableau de bord analytique et sécurité par session."
+        : "Campus marketplace web platform for buying and selling second-hand items among ENSIAD students, featuring analytics dashboards and session-based security.",
+      features: isFrench
+        ? ["Annonces & catalogue", "Authentification sécurisée", "Tableau de bord Chart.js", "Tests unitaires & API"]
+        : ["Listings & catalog", "Session & CSRF security", "Chart.js analytics", "Unit & API tests"],
+      technologies: ["Angular", "TypeScript", "Tailwind CSS", "Spring Boot", "Spring Security", "MySQL"],
+      repo: "campus-market",
+      videoUrl: "",
+    },
     {
       title: "Urbanisme Assistant",
       logo: "/assistant-urbanisme-v2.png",
@@ -264,48 +306,49 @@ export default function Projects() {
 
   return (
     <>
-      <section id="projects" className="py-20 md:py-32 relative overflow-hidden section-divider">
-        {/* Background orbs */}
-        <div className="orb w-[500px] h-[500px] bg-cyan-500/10 absolute -top-[5%] -left-[10%] animate-[pulse-glow_7s_ease-in-out_infinite]" />
-        <div className="orb w-[400px] h-[400px] bg-cyan-500/10 absolute -bottom-[10%] -right-[5%] animate-[pulse-glow_9s_ease-in-out_infinite_2s]" />
-
+      <section id="projects" className="py-20 md:py-28 relative overflow-hidden bg-[var(--th-bg-alt)] border-b-2 border-[var(--th-border)]">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8 relative z-10">
-          <div className="text-center mb-10 md:mb-16 animate-fade-up">
-            <h2 className="section-title mb-4">{t("projects.title")}</h2>
-            <p className={`max-w-2xl mx-auto text-base md:text-lg ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+          <div className="mb-10 md:mb-14">
+            <div className="inline-flex items-center gap-2 mb-3">
+              <span className="w-5 h-2.5 bg-[var(--th-accent)] border-2 border-[var(--th-border)] inline-block shrink-0" />
+              <span className="font-mono-tech text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-[var(--th-text-secondary)]">
+                05 / {t("projects.title")}
+              </span>
+            </div>
+            <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.08] tracking-[-0.03em] mb-3 text-[var(--th-text-heading)]">
+              <span className="underline decoration-[var(--th-accent)] decoration-4 underline-offset-8">{t("projects.title")}</span>
+            </h2>
+            <p className="max-w-2xl text-base md:text-lg text-[var(--th-text-secondary)]">
               {t("projects.subtitle")}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {projects.map((project, index) => (
               <div
                 key={index}
-                className="glass flex flex-col group h-full"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className="border-2 border-[var(--th-border)] rounded-[4px] bg-[var(--th-surface)] flex flex-col group h-full shadow-[4px_4px_0_var(--th-shadow-ink)]"
               >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-cyan-500/20 to-transparent rounded-bl-full opacity-0 group-hover:opacity-50 transition-opacity duration-500"></div>
-
-                <div className="p-5 md:p-8 flex flex-col h-full gap-4 md:gap-6">
+                <div className="p-5 md:p-7 flex flex-col h-full gap-4 md:gap-5">
                   {/* Header */}
                   <div className="flex items-start gap-4">
-                    <div className={`w-14 h-14 rounded-xl flex items-center justify-center text-3xl shrink-0 overflow-hidden relative transition-all duration-300 ${isDark ? "bg-cyan-500/10 border border-cyan-500/20 group-hover:bg-cyan-500/20" : "bg-cyan-100/60 border border-cyan-200/40 group-hover:bg-cyan-200/60"} group-hover:scale-110`}>
+                    <div className="w-14 h-14 rounded-[4px] border-2 border-[var(--th-border)] bg-[var(--th-bg-alt)] flex items-center justify-center text-3xl shrink-0 overflow-hidden relative">
                       {project.logo ? (
                         <Image
                           src={project.logo}
                           alt={`${project.title} logo`}
                           fill
-                          className="object-cover"
+                          className="object-cover group-hover:scale-105 transition-transform duration-200"
                         />
                       ) : (
-                        <span className={`drop-shadow-md ${isDark ? "text-cyan-400" : "text-cyan-600"}`}>{project.emoji}</span>
+                        <span className="text-[var(--th-text-heading)]">{project.emoji}</span>
                       )}
                     </div>
                     <div>
-                      <h3 className={`text-xl font-bold m-0 leading-tight transition-colors ${isDark ? "text-white group-hover:text-cyan-300" : "text-slate-900 group-hover:text-cyan-600"}`}>
+                      <h3 className="font-display text-xl font-bold m-0 leading-tight text-[var(--th-text-heading)] group-hover:text-[var(--th-accent)] transition-colors duration-150">
                         {project.title}
                       </h3>
-                      <p className={`text-[0.75rem] mt-1 font-semibold tracking-wider uppercase ${isDark ? "text-cyan-400" : "text-cyan-600"}`}>
+                      <p className="font-mono-tech text-[0.72rem] mt-1 font-semibold tracking-wider uppercase text-[var(--th-accent)]">
                         {project.technologies[0]}
                       </p>
                     </div>
@@ -327,14 +370,14 @@ export default function Projects() {
                   </p>
 
                   {/* Features (Compact list) */}
-                  <div className={`flex flex-col gap-2 rounded-xl p-4 border transition-colors ${isDark ? "bg-cyan-500/5 border-cyan-500/10 group-hover:border-cyan-500/20" : "bg-cyan-50/50 border-cyan-200/30 group-hover:border-cyan-300/50"}`}>
+                  <div className={`flex flex-col gap-2 rounded-xl p-4 border transition-colors ${isDark ? "bg-[var(--th-accent)]/15 border-[var(--th-border)] group-hover:border-[var(--th-border)]" : "bg-[var(--th-accent)]/15 border-[var(--th-border)] group-hover:border-[var(--th-border)]"}`}>
                     <p className={`text-[0.72rem] font-bold uppercase tracking-widest mb-1 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
                       {t("projects.keyPoints")}
                     </p>
                     <ul className="space-y-1.5 m-0 p-0 list-none">
                       {project.features.slice(0, 3).map((f, i) => (
                         <li key={i} className={`flex items-center gap-2 text-[0.85rem] ${isDark ? "text-slate-300" : "text-slate-700"}`}>
-                          <Activity className={`w-3.5 h-3.5 shrink-0 ${isDark ? "text-cyan-400" : "text-cyan-600"}`} />
+                          <Activity className={`w-3.5 h-3.5 shrink-0 ${isDark ? "text-[var(--th-accent)]" : "text-[var(--th-accent)]"}`} />
                           <span className="truncate">{f}</span>
                         </li>
                       ))}
@@ -351,7 +394,7 @@ export default function Projects() {
                     {project.technologies.map((tech, i) => (
                       <span
                         key={i}
-                        className={`px-2.5 py-1 rounded-md text-[0.7rem] font-semibold border ${isDark ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-300" : "bg-cyan-50 border-cyan-200/50 text-cyan-700"}`}
+                        className={`px-2.5 py-1 rounded-md text-[0.7rem] font-semibold border ${isDark ? "bg-[var(--th-accent)]/15 border-[var(--th-border)] text-[var(--th-accent)]" : "bg-[var(--th-accent)]/15 border-[var(--th-border)] text-[var(--th-accent)]"}`}
                       >
                         {tech}
                       </span>
@@ -360,12 +403,12 @@ export default function Projects() {
 
                   {/* Repo link */}
                   {project.repo && (
-                    <div className={`flex gap-3 mt-auto pt-4 border-t ${isDark ? "border-cyan-500/10" : "border-cyan-200/30"}`}>
+                    <div className={`flex gap-3 mt-auto pt-4 border-t ${isDark ? "border-[var(--th-border)]" : "border-[var(--th-border)]"}`}>
                       <a
                         href={`https://github.com/aminefeitan/${project.repo}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border text-sm font-semibold transition-all duration-300 no-underline ${isDark ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-500/40 hover:text-white" : "bg-cyan-50/60 border-cyan-200/50 text-cyan-700 hover:bg-cyan-100 hover:border-cyan-300 hover:text-cyan-900"}`}
+                        className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border text-sm font-semibold transition-all duration-300 no-underline ${isDark ? "bg-[var(--th-accent)]/15 border-[var(--th-border)] text-[var(--th-accent)] hover:bg-[var(--th-accent)]/15 hover:border-[var(--th-border)] hover:text-white" : "bg-[var(--th-accent)]/15 border-[var(--th-border)] text-[var(--th-accent)] hover:bg-[var(--th-accent)]/15 hover:border-[var(--th-border)] hover:text-[var(--th-accent)]"}`}
                       >
                         <GitHubIcon />
                         {t("projects.codeBtn")}

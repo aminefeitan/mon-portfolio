@@ -21,7 +21,7 @@ export default async function Image() {
           justifyContent: "space-between",
           backgroundColor: "#000000",
           backgroundImage:
-            "radial-gradient(circle at 25% 25%, rgba(6, 182, 212, 0.25) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(6, 182, 212, 0.2) 0%, transparent 50%)",
+            "radial-gradient(circle at 25% 25%, rgba(232, 93, 63, 0.25) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(232, 93, 63, 0.2) 0%, transparent 50%)",
           padding: "60px 80px",
           fontFamily: "sans-serif",
         }}
@@ -39,7 +39,7 @@ export default async function Image() {
               width: "48px",
               height: "48px",
               borderRadius: "14px",
-              background: "linear-gradient(135deg, #06b6d4, #06b6d4)",
+              background: "linear-gradient(135deg, #E85D3F, #E85D3F)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -58,7 +58,7 @@ export default async function Image() {
               letterSpacing: "-0.5px",
             }}
           >
-            Amine Rachidi<span style={{ color: "#06b6d4" }}>.</span>
+            Amine Rachidi<span style={{ color: "#E85D3F" }}>.</span>
           </span>
         </div>
 
@@ -71,8 +71,8 @@ export default async function Image() {
               gap: "10px",
               padding: "8px 18px",
               borderRadius: "99px",
-              backgroundColor: "rgba(6, 182, 212, 0.15)",
-              border: "1px solid rgba(6, 182, 212, 0.3)",
+              backgroundColor: "rgba(232, 93, 63, 0.15)",
+              border: "1px solid rgba(232, 93, 63, 0.3)",
               color: "#67e8f9",
               fontSize: "16px",
               fontWeight: 600,
@@ -84,7 +84,7 @@ export default async function Image() {
                 width: "8px",
                 height: "8px",
                 borderRadius: "50%",
-                backgroundColor: "#06b6d4",
+                backgroundColor: "#E85D3F",
               }}
             />
             ENSIASD Taroudannt · 2ème Année
@@ -104,7 +104,7 @@ export default async function Image() {
             <br />
             <span
               style={{
-                background: "linear-gradient(90deg, #22d3ee, #22d3ee)",
+                background: "linear-gradient(90deg, #FF7A59, #FF7A59)",
                 backgroundClip: "text",
                 color: "transparent",
               }}
@@ -133,7 +133,7 @@ export default async function Image() {
             alignItems: "center",
             justifyContent: "space-between",
             width: "100%",
-            borderTop: "1px solid rgba(6, 182, 212, 0.2)",
+            borderTop: "1px solid rgba(232, 93, 63, 0.2)",
             paddingTop: "24px",
           }}
         >

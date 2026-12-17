@@ -65,31 +65,19 @@ function TimelineCard({
       </div>
 
       {/* Card */}
-      <div className="glass timeline-card group">
-        <div className="absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl from-cyan-500/20 to-transparent rounded-bl-full opacity-0 group-hover:opacity-50 transition-opacity duration-500" />
-
+      <div className="border-2 border-[var(--th-border)] rounded-[4px] bg-[var(--th-surface)] timeline-card group">
         <div className="p-5 md:p-7 flex flex-col gap-3 relative z-10">
           {/* Date + Type Badge */}
           <div className="flex items-center gap-3 flex-wrap">
-            <span
-              className={`inline-flex items-center gap-1.5 text-[0.75rem] font-semibold px-3 py-1 rounded-full border ${
-                isWork
-                  ? isDark
-                    ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-300"
-                    : "bg-cyan-50 border-cyan-200/50 text-cyan-700"
-                  : isDark
-                    ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-300"
-                    : "bg-cyan-50 border-cyan-200/50 text-cyan-700"
-              }`}
-            >
+            <span className="inline-flex items-center gap-1.5 font-mono-tech text-[0.75rem] font-semibold px-3 py-1 rounded-[4px] border-2 border-[var(--th-border)] bg-[var(--th-accent)] text-[var(--th-accent-ink)]">
               <Calendar className="w-3 h-3" />
               {entry.date}
             </span>
             <span
               className={`text-[0.7rem] font-bold uppercase tracking-widest ${
                 isWork
-                  ? isDark ? "text-cyan-400" : "text-cyan-600"
-                  : isDark ? "text-cyan-400" : "text-cyan-600"
+                  ? isDark ? "text-[var(--th-accent)]" : "text-[var(--th-accent)]"
+                  : isDark ? "text-[var(--th-accent)]" : "text-[var(--th-accent)]"
               }`}
             >
               {isWork ? typeWorkLabel : typeEduLabel}
@@ -100,8 +88,8 @@ function TimelineCard({
           <h3
             className={`text-lg md:text-xl font-bold m-0 leading-tight transition-colors ${
               isDark
-                ? "text-white group-hover:text-cyan-300"
-                : "text-slate-900 group-hover:text-cyan-600"
+                ? "text-white group-hover:text-[var(--th-accent)]"
+                : "text-slate-900 group-hover:text-[var(--th-accent)]"
             }`}
           >
             {entry.title}
@@ -111,7 +99,7 @@ function TimelineCard({
           <div className="flex items-center gap-4 flex-wrap">
             <span
               className={`flex items-center gap-1.5 text-[0.9rem] font-semibold ${
-                isDark ? "text-cyan-400" : "text-cyan-600"
+                isDark ? "text-[var(--th-accent)]" : "text-[var(--th-accent)]"
               }`}
             >
               <Building2 className="w-4 h-4" />
@@ -133,7 +121,7 @@ function TimelineCard({
           <ul className={`space-y-1.5 m-0 p-0 list-none text-[0.9rem] leading-relaxed ${isDark ? "text-slate-400" : "text-slate-500"}`}>
             {entry.description.map((d, i) => (
               <li key={i} className="flex gap-2">
-                <span className={`mt-2 w-1.5 h-1.5 rounded-full shrink-0 ${isWork ? "bg-cyan-500/50" : "bg-cyan-500/50"}`} />
+                <span className={`mt-2 w-1.5 h-1.5 rounded-full shrink-0 ${isWork ? "bg-[var(--th-accent)]/15" : "bg-[var(--th-accent)]/15"}`} />
                 {d}
               </li>
             ))}
@@ -147,8 +135,8 @@ function TimelineCard({
                   key={tech}
                   className={`px-2.5 py-1 rounded-md text-[0.7rem] font-semibold border ${
                     isDark
-                      ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-300"
-                      : "bg-cyan-50 border-cyan-200/50 text-cyan-700"
+                      ? "bg-[var(--th-accent)]/15 border-[var(--th-border)] text-[var(--th-accent)]"
+                      : "bg-[var(--th-accent)]/15 border-[var(--th-border)] text-[var(--th-accent)]"
                   }`}
                 >
                   {tech}
@@ -274,15 +262,19 @@ export default function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-20 md:py-32 relative overflow-hidden section-divider">
-      {/* Background orbs */}
-      <div className="orb w-[500px] h-[500px] bg-cyan-500/10 absolute -top-[5%] -left-[10%] animate-[pulse-glow_7s_ease-in-out_infinite]" />
-      <div className="orb w-[400px] h-[400px] bg-cyan-500/10 absolute -bottom-[10%] -right-[5%] animate-[pulse-glow_9s_ease-in-out_infinite_2s]" />
-
+    <section id="experience" className="py-20 md:py-28 relative overflow-hidden bg-[var(--th-bg)] border-b-2 border-[var(--th-border)]">
       <div className="max-w-[900px] mx-auto px-5 md:px-8 relative z-10">
-        <div className="text-center mb-10 md:mb-16 animate-fade-up">
-          <h2 className="section-title mb-4">{t("experience.title")}</h2>
-          <p className={`max-w-2xl mx-auto text-base md:text-lg ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+        <div className="mb-10 md:mb-14">
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="w-5 h-2.5 bg-[var(--th-accent)] border-2 border-[var(--th-border)] inline-block shrink-0" />
+            <span className="font-mono-tech text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-[var(--th-text-secondary)]">
+              02 / {t("experience.title")}
+            </span>
+          </div>
+          <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.08] tracking-[-0.03em] mb-3 text-[var(--th-text-heading)]">
+            <span className="underline decoration-[var(--th-accent)] decoration-4 underline-offset-8">{t("experience.title")}</span>
+          </h2>
+          <p className="max-w-2xl text-base md:text-lg text-[var(--th-text-secondary)]">
             {t("experience.subtitle")}
           </p>
         </div>
