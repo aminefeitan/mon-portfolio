@@ -191,7 +191,7 @@ export default function Projects() {
       videoUrl: "",
     },
     {
-      title: "CampusMarket — ENSIAD",
+      title: "Campus Market",
       logo: "/campus-market.png",
       emoji: "🛒",
       description: isFrench
@@ -216,7 +216,7 @@ export default function Projects() {
         : ["Territorial data analysis", "Regulatory document search", "Specialized AI chatbot", "Decision-making analytics"],
       technologies: ["Next.js", "React", "FastAPI", "MistralAI", "PostgreSQL"],
       repo: "urbanisme-assistant",
-      videoUrl: "https://youtu.be/gHXkbftqZeI",
+      videoUrl: "",
     },
     {
       title: "Social Services Platform",

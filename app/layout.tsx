@@ -20,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://amine-rachidi.dev"),
+  metadataBase: new URL("https://amine-rachidi.vercel.app"),
   title: {
     default: "Amine Rachidi | Élève en Ingénierie Logicielle",
     template: "%s | Amine Rachidi",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    url: "https://amine-rachidi.dev",
+    url: "https://amine-rachidi.vercel.app",
     title: "Amine Rachidi | Élève en Ingénierie Logicielle",
     description:
       "Portfolio d'Amine Rachidi, élève en 2ème année du cycle ingénieur à l'ENSIASD Taroudannt. Découvrez ses projets Full Stack, son parcours et ses compétences.",

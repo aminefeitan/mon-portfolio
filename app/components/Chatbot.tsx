@@ -335,36 +335,6 @@ export default function Chatbot() {
         </form>
       </div>
 
-      {/* ── Teaser Popover Bubble ────────────────────────────── */}
-      {showTeaser && !isOpen && (
-        <div
-          className="chatbot-teaser"
-          onClick={handleTeaserClick}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") handleTeaserClick();
-          }}
-          aria-label={t("chatbot.teaserText")}
-        >
-          <div className="chatbot-teaser-content">
-            <div className="chatbot-teaser-badge">
-              <Sparkles className="w-3 h-3 text-amber-300 animate-spin-slow" />
-              <span>{t("chatbot.teaserBadge")}</span>
-            </div>
-            <p className="chatbot-teaser-text">{t("chatbot.teaserText")}</p>
-          </div>
-          <button
-            onClick={handleDismissTeaser}
-            className="chatbot-teaser-dismiss"
-            aria-label={t("chatbot.dismissTeaserAria")}
-          >
-            <X className="w-3 h-3" />
-          </button>
-          <div className="chatbot-teaser-arrow" />
-        </div>
-      )}
-
       {/* ── Floating Action Button (FAB) ────────────────────── */}
       <button
         onClick={toggleChat}

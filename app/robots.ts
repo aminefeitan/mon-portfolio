@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://amine-rachidi.dev/sitemap.xml",
+    sitemap: "https://amine-rachidi.vercel.app/sitemap.xml",
   };
 }

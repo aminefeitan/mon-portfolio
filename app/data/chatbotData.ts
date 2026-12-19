@@ -542,14 +542,86 @@ export const chatRules: ChatRule[] = [
       ["what", "did", "he", "build"],
     ],
     responses: [
-      "Amine a développé **7 projets complets** dans différents domaines 🚀 :\n\n1. 🏙️ **Urbanisme Assistant** — Plateforme d'analyse territoriale avec IA & démo vidéo\n2. 🤝 **Social Services Platform** — Gestion sécurisée des services sociaux\n3. 🎓 **Edu Events** — Billetterie en ligne et gestion d'événements\n4. 🧺 **Laundry App** — App mobile de blanchisserie avec scan QR\n5. ♟️ **Chess Analyser** — Analyse de parties d'échecs avec moteur Stockfish\n6. 🏫 **Gestion d'Établissement** — Gestion scolaire desktop & relevés PDF\n7. 🏋️ **Gym Manager** — Gestion complète de salle de sport en WPF / C#\n\nSur quel projet voulez-vous en savoir plus ?",
+      "Amine a développé **10 projets complets** dans différents domaines 🚀 :\n\n1. ⚽ **FootBook Taroudant** — Plateforme de réservation de terrains de football (Next.js, Jakarta EE, Docker)\n2. 🤖 **AI Code Assistant (CodeGen)** — Plateforme full-stack d'assistance au code par IA (React, FastAPI, MySQL)\n3. 🛒 **CampusMarket — ENSIAD** — Marketplace étudiante de seconde main (Angular, Spring Boot, MySQL)\n4. 🏙️ **Urbanisme Assistant** — Plateforme d'analyse territoriale avec IA & démo vidéo\n5. 🤝 **Social Services Platform** — Gestion sécurisée des services sociaux\n6. 🎓 **Edu Events** — Billetterie en ligne et gestion d'événements\n7. 🧺 **Laundry App** — App mobile de blanchisserie avec scan QR\n8. ♟️ **Chess Analyser** — Analyse de parties d'échecs avec moteur Stockfish\n9. 🏫 **Gestion d'Établissement** — Gestion scolaire desktop & relevés PDF\n10. 🏋️ **Gym Manager** — Gestion complète de salle de sport en WPF / C#\n\nSur quel projet voulez-vous en savoir plus ?",
     ],
     responsesEn: [
-      "Amine has built **7 complete projects** across various domains 🚀:\n\n1. 🏙️ **Urban Planning Assistant** — Territorial analysis platform with AI & video demo\n2. 🤝 **Social Services Platform** — Secure social assistance management\n3. 🎓 **Edu Events** — Online educational ticketing & event management\n4. 🧺 **Laundry App** — Mobile laundry management with QR scan\n5. ♟️ **Chess Analyser** — Chess analysis tool powered by Stockfish\n6. 🏫 **School Management** — Desktop student records & automated PDF reports\n7. 🏋️ **Gym Manager** — Full fitness center management in WPF / C#\n\nWhich project would you like to explore?",
+      "Amine has built **10 complete projects** across various domains 🚀:\n\n1. ⚽ **FootBook Taroudant** — Football field booking platform (Next.js, Jakarta EE, Docker)\n2. 🤖 **AI Code Assistant (CodeGen)** — Full-stack AI coding platform (React, FastAPI, MySQL)\n3. 🛒 **CampusMarket — ENSIAD** — Campus second-hand marketplace (Angular, Spring Boot, MySQL)\n4. 🏙️ **Urban Planning Assistant** — Territorial analysis platform with AI & video demo\n5. 🤝 **Social Services Platform** — Secure social assistance management\n6. 🎓 **Edu Events** — Online educational ticketing & event management\n7. 🧺 **Laundry App** — Mobile laundry management with QR scan\n8. ♟️ **Chess Analyser** — Chess analysis tool powered by Stockfish\n9. 🏫 **School Management** — Desktop student records & automated PDF reports\n10. 🏋️ **Gym Manager** — Full fitness center management in WPF / C#\n\nWhich project would you like to explore?",
     ],
-    suggestions: ["Urbanisme Assistant", "Social Services Platform", "Chess Analyser", "Gym Manager"],
-    suggestionsEn: ["Urban Planning Assistant", "Social Services Platform", "Chess Analyser", "Gym Manager"],
+    suggestions: ["FootBook Taroudant", "AI Code Assistant", "CampusMarket", "Urbanisme Assistant"],
+    suggestionsEn: ["FootBook Taroudant", "AI Code Assistant", "CampusMarket", "Urban Planning Assistant"],
     priority: 4,
+  },
+  {
+    id: "project-footbook",
+    category: "projets",
+    patterns: [
+      ["footbook"],
+      ["taroudant", "foot"],
+      ["reservation", "terrain"],
+      ["terrains", "football"],
+    ],
+    patternsEn: [
+      ["footbook"],
+      ["football", "booking"],
+      ["field", "booking"],
+    ],
+    responses: [
+      "⚽ **FootBook Taroudant** est une plateforme web de réservation de terrains de football à Taroudant avec gestion des créneaux, réservations en ligne et architecture conteneurisée.\n\n**Stack** : Next.js, TypeScript, Tailwind CSS, Jakarta EE, WildFly, Docker.\n**GitHub** : github.com/aminefeitan/FootBook-Taroudant",
+    ],
+    responsesEn: [
+      "⚽ **FootBook Taroudant** is an online football field booking platform for Taroudant featuring time-slot management, reservation workflows, and containerized deployment.\n\n**Stack**: Next.js, TypeScript, Tailwind CSS, Jakarta EE, WildFly, Docker.\n**GitHub**: github.com/aminefeitan/FootBook-Taroudant",
+    ],
+    suggestions: ["AI Code Assistant", "CampusMarket", "Ses projets"],
+    suggestionsEn: ["AI Code Assistant", "CampusMarket", "His projects"],
+    priority: 5,
+  },
+  {
+    id: "project-codegen",
+    category: "projets",
+    patterns: [
+      ["codegen"],
+      ["code", "assistant"],
+      ["code", "generator"],
+      ["generateur", "code"],
+    ],
+    patternsEn: [
+      ["codegen"],
+      ["code", "assistant"],
+      ["code", "generator"],
+    ],
+    responses: [
+      "🤖 **AI Code Assistant (CodeGen)** est une plateforme full-stack d'assistance au développement propulsée par l'IA : génération de code, explication multi-niveaux, tests unitaires automatisés et correction de bugs.\n\n**Stack** : React, FastAPI, MySQL, LLM Strategy, Python.\n**GitHub** : github.com/aminefeitan/Code-Generator",
+    ],
+    responsesEn: [
+      "🤖 **AI Code Assistant (CodeGen)** is a full-stack AI-powered coding platform featuring automated code generation, smart caching, multi-level explanations, unit test writing, and real-time bug fixing.\n\n**Stack**: React, FastAPI, MySQL, LLM Strategy, Python.\n**GitHub**: github.com/aminefeitan/Code-Generator",
+    ],
+    suggestions: ["FootBook Taroudant", "CampusMarket", "Ses projets"],
+    suggestionsEn: ["FootBook Taroudant", "CampusMarket", "His projects"],
+    priority: 5,
+  },
+  {
+    id: "project-campusmarket",
+    category: "projets",
+    patterns: [
+      ["campusmarket"],
+      ["campus", "market"],
+      ["seconde", "main"],
+      ["marketplace", "ensiasd"],
+    ],
+    patternsEn: [
+      ["campusmarket"],
+      ["campus", "market"],
+      ["second", "hand"],
+    ],
+    responses: [
+      "🛒 **CampusMarket — ENSIAD** est une plateforme web d'achat et de vente de produits de seconde main entre étudiants de l'ENSIAD, avec tableau de bord analytique et sécurité par session.\n\n**Stack** : Angular, TypeScript, Tailwind CSS, Spring Boot, Spring Security, MySQL.\n**GitHub** : github.com/aminefeitan/campus-market",
+    ],
+    responsesEn: [
+      "🛒 **CampusMarket — ENSIAD** is a campus marketplace web platform for buying and selling second-hand items among ENSIAD students, featuring analytics dashboards and session-based security.\n\n**Stack**: Angular, TypeScript, Tailwind CSS, Spring Boot, Spring Security, MySQL.\n**GitHub**: github.com/aminefeitan/campus-market",
+    ],
+    suggestions: ["FootBook Taroudant", "AI Code Assistant", "Ses projets"],
+    suggestionsEn: ["FootBook Taroudant", "AI Code Assistant", "His projects"],
+    priority: 5,
   },
   {
     id: "project-urbanisme",
